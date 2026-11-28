@@ -1,0 +1,19 @@
+{
+  "name": "DragonBall",
+  "short_name": "DragonBall",
+  "description": "Consulta los personajes de Dragon Ball",
+  "theme_color": "#ffc107",
+  "background_color": "#ffffff",
+  "display": "standalone",
+  "orientation": "any",
+  "scope": "./",
+  "start_url": "./",
+  "icons": [
+    {
+      "src": "icons/imgdb.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

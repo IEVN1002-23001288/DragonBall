@@ -1,0 +1,3 @@
+/* Estilos propios de la lista. El diseño principal conserva Bootstrap. */
+th:first-child { min-width: 155px; }
+img { height: auto; }

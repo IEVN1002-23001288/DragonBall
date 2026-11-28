@@ -1,0 +1,266 @@
+<div class="container-fluid py-4 bg-light min-vh-100">
+
+  <div class="card border-0 shadow rounded-3 overflow-hidden">
+
+    <!-- Encabezado -->
+    <div class="card-header bg-dark text-white p-4 border-bottom border-warning border-4">
+
+      <span class="badge bg-warning text-dark mb-2">
+        DRAGON BALL API
+      </span>
+
+      <h1 class="fw-bold text-warning mb-1">
+        <i class="fa fa-star me-2"></i>
+        Dragon Ball
+      </h1>
+
+      <p class="text-light mb-0">
+        Conoce a los personajes del universo Dragon Ball
+      </p>
+
+    </div>
+
+    <div class="card-body p-4">
+
+      <!-- Buscador -->
+      <div class="row align-items-end g-3 mb-4">
+
+        <div class="col-md-6">
+
+          <label for="filtro" class="form-label fw-bold">
+            Buscar personaje
+          </label>
+
+          <div class="input-group">
+
+            <span class="input-group-text bg-warning border-warning">
+              <i class="fa fa-search"></i>
+            </span>
+
+            <input id="filtro" [(ngModel)]="listFilter" type="text" class="form-control"
+              placeholder="Escribe el nombre de un personaje">
+
+            <button type="button" class="btn btn-outline-secondary" (click)="listFilter = ''">
+
+              Limpiar
+
+            </button>
+
+          </div>
+
+        </div>
+
+        <div class="col-md-6 text-md-end">
+
+          <button type="button" (click)="showImage()" class="btn btn-outline-dark">
+
+            <i class="fa me-2" [class.fa-eye]="!muestraImage" [class.fa-eye-slash]="muestraImage">
+            </i>
+
+            {{ muestraImage ? 'Ocultar imágenes' : 'Mostrar imágenes' }}
+
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- Información del filtro -->
+      <div class="bg-light border rounded-3 p-3 mb-4">
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+
+          <div>
+
+            <span class="fw-bold">Personajes encontrados:</span>
+
+            <span class="badge bg-warning text-dark ms-2">
+              {{ (heroes | heroesFilter: listFilter).length }}
+            </span>
+
+          </div>
+
+          @if (listFilter) {
+          <span class="text-secondary">
+            Buscando: <strong>{{ listFilter }}</strong>
+          </span>
+          }
+
+        </div>
+
+      </div>
+
+      @if (cargando) {
+
+      <div class="text-center py-5">
+
+        <div class="spinner-border text-warning" role="status">
+          <span class="visually-hidden">Cargando...</span>
+        </div>
+
+        <p class="text-secondary mt-3">
+          Cargando personajes de Dragon Ball...
+        </p>
+
+      </div>
+
+      } @else if (error) {
+
+      <div class="alert alert-danger" role="alert">
+
+        <i class="fa fa-exclamation-circle me-2"></i>
+
+        {{ error }}
+
+        <button type="button" (click)="cargarHeroes()" class="btn btn-outline-danger btn-sm ms-2">
+
+          Reintentar
+
+        </button>
+
+      </div>
+
+      } @else {
+
+      <!-- Tabla de personajes -->
+      <div class="table-responsive border rounded-3">
+
+        <table class="table table-striped table-hover align-middle mb-0">
+
+          <thead class="table-dark">
+
+            <tr>
+
+              <th class="text-center py-3">
+                Personaje
+              </th>
+
+              <th class="py-3">
+                Nombre
+              </th>
+
+              <th class="py-3">
+                Descripción
+              </th>
+
+              <th class="text-center py-3">
+                Raza
+              </th>
+
+              <th class="text-center py-3">
+                Nivel de Ki
+              </th>
+
+            </tr>
+
+          </thead>
+
+          <tbody>
+
+            @for (heroe of heroes | heroesFilter: listFilter; track heroe.id) {
+
+            <tr>
+
+              <!-- Imagen -->
+              <td class="text-center p-3">
+
+                @if (muestraImage) {
+
+                <img [src]="heroe.imagen" [alt]="heroe.nombre" class="img-fluid"
+                  style="width: 65px; max-height: 150px; object-fit: contain;" loading="lazy">
+                }
+              </td>
+
+              <!-- Nombre -->
+              <td class="p-3">
+
+                <span class="fw-bold text-dark fs-5">
+                  {{ heroe.nombre }}
+                </span>
+
+              </td>
+
+              <!-- Descripción -->
+              <td class="p-3">
+
+                <p class="mb-0 small lh-lg">
+                  {{ heroe.descripcion }}
+                </p>
+
+              </td>
+
+              <!-- Raza -->
+              <td class="text-center p-3">
+
+                <span class="badge rounded-pill bg-secondary px-3 py-2">
+                  {{ heroe.race }}
+                </span>
+
+              </td>
+
+              <!-- Ki -->
+              <td class="text-center p-3">
+
+                <span class="badge bg-warning text-dark px-3 py-2">
+
+                  <i class="fa fa-bolt me-1"></i>
+
+                  {{ heroe.ki }}
+
+                </span>
+
+              </td>
+
+            </tr>
+
+            } @empty {
+
+            <tr>
+
+              <td colspan="5" class="text-center py-5">
+
+                <i class="fa fa-search fa-3x text-secondary mb-3"></i>
+
+                <h5>No se encontraron personajes</h5>
+
+                <p class="text-secondary">
+                  Intenta buscar con otro nombre.
+                </p>
+
+                <button type="button" class="btn btn-warning" (click)="listFilter = ''">
+
+                  Mostrar todos
+
+                </button>
+
+              </td>
+
+            </tr>
+
+            }
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+      }
+
+    </div>
+
+    <div class="card-footer bg-dark text-white text-center p-3">
+
+      <p class="mb-1 fw-bold text-warning">
+        Dragon Ball | PWA
+      </p>
+
+      <small>
+        Información obtenida directamente de Dragon Ball API
+      </small>
+
+    </div>
+
+  </div>
+
+</div>
